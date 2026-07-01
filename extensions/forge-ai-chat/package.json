@@ -1,0 +1,56 @@
+{
+  "name": "forge-ai-chat",
+  "displayName": "Forge AI Chat",
+  "description": "AI coding assistant with OpenCode Zen API integration",
+  "version": "0.1.0",
+  "publisher": "attniqlabs",
+  "license": "MIT",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Chat", "Programming Languages", "Machine Learning"],
+  "repository": { "type": "git", "url": "https://github.com/attniqlabs/forge" },
+  "activationEvents": ["onView:forgeChat"],
+
+  "main": "./src/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "forge-sidebar", "title": "Forge AI", "icon": "$(comment-discussion)" }
+      ]
+    },
+    "views": {
+      "forge-sidebar": [
+        { "id": "forgeChat", "name": "AI Chat", "icon": "$(comment-discussion)" }
+      ]
+    },
+    "commands": [
+      {
+        "command": "forge.chat.focus",
+        "title": "Forge AI: Open Chat"
+      },
+      {
+        "command": "forge.chat.clear",
+        "title": "Forge AI: Clear Conversation"
+      }
+    ],
+    "configuration": {
+      "title": "Forge AI",
+      "properties": {
+        "forge.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenCode Zen API Key"
+        },
+        "forge.apiUrl": {
+          "type": "string",
+          "default": "https://api.opencode-zen.com/v1/chat/completions",
+          "description": "OpenCode Zen API URL"
+        },
+        "forge.model": {
+          "type": "string",
+          "default": "deepseek-v4-flash-free",
+          "description": "AI model to use"
+        }
+      }
+    }
+  }
+}

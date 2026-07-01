@@ -1,0 +1,20 @@
+# Microsoft vscode source (re-cloned each build)
+/vscode/
+/VSCode-*/
+
+# Build artifacts
+/assets/
+/dev/build.env
+
+# Node modules
+node_modules/
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+.DS_Store

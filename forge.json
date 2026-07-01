@@ -1,0 +1,40 @@
+{
+  "nameShort": "Forge",
+  "nameLong": "Forge IDE",
+  "applicationName": "forge",
+  "linuxIconName": "forge",
+  "quality": "stable",
+  "urlProtocol": "forge",
+  "serverApplicationName": "forge-server",
+  "serverDataFolderName": ".forge-server",
+  "darwinBundleIdentifier": "com.forge.ide",
+  "win32AppUserModelId": "Forge.Forge",
+  "win32DirName": "Forge",
+  "win32MutexName": "forge",
+  "win32NameVersion": "Forge",
+  "win32RegValueName": "Forge",
+  "win32ShellNameShort": "Forge",
+  "win32AppId": "{{B2FBD58A-4A6F-48D5-9B3F-B35EBD713C1B}",
+  "win32x64AppId": "{{E051AF51-4F90-4855-A0D7-D4F43DC75AC3}",
+  "win32arm64AppId": "{{F71EED1E-23B4-4366-AC4B-0020918A1244}",
+  "win32UserAppId": "{{A1A6F206-47C2-42DD-BB58-A39A3EC13F66}",
+  "win32x64UserAppId": "{{9D09FEDA-377F-4EC4-A396-DD240A30C0A5}",
+  "win32arm64UserAppId": "{{1C2CCD83-0D22-40BB-838A-F35848D990F4}",
+  "tunnelApplicationName": "forge-tunnel",
+  "win32TunnelServiceMutex": "forge-tunnelservice",
+  "win32TunnelMutex": "forge-tunnel",
+  "win32ContextMenu.x64.clsid": "E2C54510-94E8-4570-B225-DB4B5303C5FD",
+  "win32ContextMenu.arm64.clsid": "AC2DB8AB-8837-4F7F-A7EE-C08FEA7E7A89",
+  "documentationUrl": "https://github.com/attniqlabs/forge",
+  "licenseUrl": "https://github.com/attniqlabs/forge/blob/main/LICENSE",
+  "releaseNotesUrl": "https://github.com/attniqlabs/forge/releases",
+  "reportIssueUrl": "https://github.com/attniqlabs/forge/issues",
+  "requestFeatureUrl": "https://github.com/attniqlabs/forge/issues",
+  "checksumFailMoreInfoUrl": "https://github.com/attniqlabs/forge",
+  "extensionEnabledApiProposals": {
+    "attniqlabs.forge-ai-chat": []
+  },
+  "extensionsEnabledWithApiProposalVersion": [
+    "attniqlabs.forge-ai-chat"
+  ]
+}

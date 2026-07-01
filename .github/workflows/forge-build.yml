@@ -1,0 +1,56 @@
+name: Forge IDE Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  APP_NAME: Forge
+  BINARY_NAME: forge
+  ASSETS_REPOSITORY: muditgupta-codez/forge
+  GH_REPO_PATH: muditgupta-codez/forge
+  ORG_NAME: muditgupta-codez
+  OS_NAME: windows
+  VSCODE_QUALITY: stable
+  VSCODE_ARCH: x64
+  SHOULD_BUILD: yes
+  SHOULD_BUILD_REH: no
+  SHOULD_BUILD_REH_WEB: no
+  CI_BUILD: no
+  VSCODE_SKIP_NODE_VERSION_CHECK: yes
+  DISABLE_UPDATE: yes
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Clone VSCode source
+        run: ./get_repo.sh
+
+      - name: Build Forge IDE
+        run: ./build.sh
+
+      - name: Upload Forge binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: forge-win32-x64
+          path: VSCode-win32-x64/
