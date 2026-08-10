@@ -1,15 +1,17 @@
 {
   "name": "forge-ai-chat",
   "displayName": "Forge AI Chat",
-  "description": "AI coding assistant with OpenCode Zen API integration",
+  "description": "AI coding assistant with OpenCode Go API integration",
   "version": "0.1.0",
   "publisher": "attniqlabs",
   "license": "MIT",
   "engines": { "vscode": "^1.85.0" },
   "categories": ["Chat", "Programming Languages", "Machine Learning"],
   "repository": { "type": "git", "url": "https://github.com/attniqlabs/forge" },
-  "activationEvents": ["onView:forgeChat"],
-
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.5.0"
+  },
+  "activationEvents": ["onStartupFinished", "onView:forgeChatPanel"],
   "main": "./src/extension.js",
   "contributes": {
     "viewsContainers": {
@@ -19,7 +21,7 @@
     },
     "views": {
       "forge-sidebar": [
-        { "id": "forgeChat", "name": "AI Chat", "icon": "$(comment-discussion)" }
+        { "type": "webview", "id": "forgeChatPanel", "name": "AI Chat", "icon": "$(comment-discussion)" }
       ]
     },
     "commands": [
@@ -30,6 +32,10 @@
       {
         "command": "forge.chat.clear",
         "title": "Forge AI: Clear Conversation"
+      },
+      {
+        "command": "forge.runCodeAction",
+        "title": "Forge AI: Run Code Action"
       }
     ],
     "configuration": {
@@ -38,17 +44,27 @@
         "forge.apiKey": {
           "type": "string",
           "default": "",
-          "description": "OpenCode Zen API Key"
+          "description": "OpenCode Go API Key"
         },
         "forge.apiUrl": {
           "type": "string",
-          "default": "https://api.opencode-zen.com/v1/chat/completions",
-          "description": "OpenCode Zen API URL"
+          "default": "https://opencode.ai/zen/go/v1/chat/completions",
+          "description": "OpenCode Go API URL"
         },
         "forge.model": {
           "type": "string",
           "default": "deepseek-v4-flash-free",
           "description": "AI model to use"
+        },
+        "forge.inlineCompletions.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable AI inline code completions"
+        },
+        "forge.inlineCompletions.maxLines": {
+          "type": "number",
+          "default": 10,
+          "description": "Maximum lines for inline completions"
         }
       }
     }

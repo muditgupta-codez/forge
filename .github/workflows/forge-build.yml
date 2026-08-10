@@ -49,8 +49,21 @@ jobs:
       - name: Build Forge IDE
         run: ./build.sh
 
+      - name: Prepare assets (ZIP, installers, CLI)
+        run: |
+          mkdir -p assets
+          ./prepare_assets.sh
+
+      - name: Compute checksums
+        run: npm install -g checksum; ./prepare_checksums.sh
+
       - name: Upload Forge binary
         uses: actions/upload-artifact@v4
         with:
           name: forge-win32-x64
           path: VSCode-win32-x64/
+
+      - name: Create release and upload assets
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./release.sh
